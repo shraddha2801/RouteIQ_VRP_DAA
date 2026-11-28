@@ -454,3 +454,40 @@ body { background: var(--bg); color: var(--text); font-family: "DM Sans", Arial,
   .google-map-frame { height: 240px; }
   .customer-table input { min-width: 82px; }
 }
+
+
+/* DAA Performance Lab */
+.lab-intro { color:#69756e; font-size:12px; line-height:1.7; margin:-5px 0 15px; }
+.lab-results { margin-top:15px; }
+.lab-card { border:1px solid #dfe5df; border-radius:9px; padding:13px; margin-top:10px; background:#fbfcfb; }
+.lab-card h3 { font-size:13px; margin-bottom:8px; color:#2f5141; }
+.lab-metric-row { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid #e9eee9; color:#69756e; font-size:11px; }
+.lab-metric-row:last-child { border-bottom:0; }
+.lab-metric-row strong { color:#263a30; text-align:right; }
+.formula { background:#f1f6f1; border:1px solid #dce7dd; border-radius:8px; padding:14px; font-family:ui-monospace, SFMono-Regular, Consolas, monospace; font-size:13px; color:#355c47; margin:12px 0; overflow-wrap:anywhere; }
+.lab-table-wrap { overflow-x:auto; }
+.lab-table { width:100%; border-collapse:collapse; font-size:11px; margin-top:12px; }
+.lab-table th,.lab-table td { text-align:left; padding:9px 7px; border-bottom:1px solid #e7ece7; }
+.lab-table th { color:#69756e; font-weight:700; }
+.lab-table td { color:#34443a; }
+.bar-row { display:grid; grid-template-columns:52px 1fr 75px; gap:9px; align-items:center; margin:12px 0; font-size:11px; color:#69756e; }
+.bar-track { height:10px; background:#e7eee8; border-radius:20px; overflow:hidden; }
+.bar-fill { height:100%; background:#557b61; border-radius:20px; min-width:2px; }
+@media(max-width:680px) { .bar-row { grid-template-columns:42px 1fr 66px; } .lab-table { min-width:380px; } }
+
+/* Plain-language helper text */
+.field-help {
+    margin: 10px 0 18px;
+    color: var(--muted, #667085);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+/* Simple parcel delivery tracking */
+.customer-table input[type="checkbox"] { width: 18px; min-width: 18px; height: 18px; accent-color: #287a55; }
+.customer-table input[type="datetime-local"] { min-width: 190px; font-size: 12px; }
+.delivered-check { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 13px; cursor: pointer; }
+.parcel-delivered td { background: rgba(40, 122, 85, 0.055); }
+.parcel-delivered td:first-child strong { color: #287a55; }
+.customer-table input:disabled { opacity: .55; background: #f3f4f6; cursor: not-allowed; }
+@media (max-width: 900px) { .customer-table input[type="datetime-local"] { min-width: 165px; } }

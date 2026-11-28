@@ -94,30 +94,25 @@
                 <article class="panel">
                     <div class="panel-header">
                         <div>
-                            <span class="eyebrow">PROBLEM CONFIGURATION</span>
-                            <h2>Start location & vehicle</h2>
+                            <span class="eyebrow">YOUR DELIVERY RUN</span>
+                            <h2>Warehouse and vehicle details</h2>
                         </div>
                     </div>
 
                     <div class="form-grid">
-                        <label>Depot X
-                            <input id="depotX" type="number" value="50" step="any">
+                        <input id="depotX" type="hidden" value="50">
+                        <input id="depotY" type="hidden" value="50">
+                        <label class="full-field">Warehouse address or place name
+                            <input id="depotAddress" type="text" placeholder="Enter warehouse address or place name (optional)">
                         </label>
-                        <label>Depot Y coordinate
-                            <input id="depotY" type="number" value="50" step="any">
-                        </label>
-                        <label class="full-field">Start / end address or place
-                            <input id="depotAddress" type="text" placeholder="Enter depot address or Google Maps place name">
-                        </label>
-                        <label class="full-field">Vehicle capacity
+                        <label class="full-field">Maximum load per vehicle (units)
                             <input id="vehicleCapacity" type="number" min="1" value="15">
                         </label>
                     </div>
-
                     <div class="panel-header customer-heading">
                         <div>
-                            <span class="eyebrow">DELIVERY NETWORK</span>
-                            <h2>Delivery stops</h2>
+                            <span class="eyebrow">PARCELS TO DELIVER</span>
+                            <h2>Delivery locations</h2>
                         </div>
                         <span class="tag" id="customerCountTag">4 customers</span>
                     </div>
@@ -126,11 +121,11 @@
                         <table class="customer-table">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>X</th>
-                                    <th>Y</th>
-                                    <th>Demand</th>
-                                    <th>Address / place</th>
+                                    <th>Parcel</th>
+                                    <th>Delivery address</th>
+                                    <th>Parcel load</th>
+                                    <th>Delivered?</th>
+                                    <th>Date and time</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -152,7 +147,7 @@
                     </div>
 
                     <p class="form-note" id="optimizerStatus">
-                        Edit coordinates and demand, then optimize your network.
+                        Add each delivery location and parcel load, then plan the route.
                     </p>
                 </article>
 
@@ -212,7 +207,7 @@
                     <div class="google-map-frame">
                         <iframe id="googleMapFrame" title="Google Maps location preview" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pune%2C%20India&output=embed"></iframe>
                     </div>
-                    <p class="form-note">Enter real addresses or place names above to preview a location. The current X/Y coordinates are algorithm coordinates, not GPS coordinates.</p>
+                    <p class="form-note">Tick “Delivered” when a parcel is handed over. The date and time will be filled in automatically.</p>
                     <div id="customResults" style="display:none">
                         <div class="panel-header results-heading">
                             <div>
@@ -225,6 +220,37 @@
                 </article>
             </div>
         </section>
+
+        <section id="performancePage" style="display:none">
+            <div class="section-heading">
+                <div><span class="eyebrow">ALGORITHM ANALYSIS</span><h2>Performance Lab</h2></div>
+                <span class="muted">Compare methods on the same dataset</span>
+            </div>
+            <div class="content-grid performance-grid">
+                <article class="panel">
+                    <div class="panel-header"><div><span class="eyebrow">SOLUTION QUALITY</span><h2>Clarke–Wright vs Nearest Neighbour</h2></div></div>
+                    <p class="lab-intro">Compare the route-planning methods and see how their results change as the number of delivery stops increases.</p>
+                    <button class="primary-btn" id="compareAlgorithmsBtn" type="button">Compare algorithms →</button>
+                    <p class="form-note" id="compareStatus">Open Route Optimizer first and enter your dataset, then compare here.</p>
+                    <div id="comparisonResults" class="lab-results"></div>
+                </article>
+                <article class="panel">
+                    <div class="panel-header"><div><span class="eyebrow">WHY ROUTES MERGE</span><h2>Clarke–Wright savings</h2></div></div>
+                    <p class="lab-intro">Savings for joining customers i and j instead of serving them on separate depot trips:</p>
+                    <div class="formula">S(i,j) = d(Depot,i) + d(Depot,j) − d(i,j)</div>
+                    <button class="secondary-btn" id="showSavingsBtn" type="button">Calculate savings for current dataset</button>
+                    <div id="savingsResults" class="lab-results"></div>
+                </article>
+            </div>
+            <article class="panel runtime-panel">
+                <div class="panel-header"><div><span class="eyebrow">EMPIRICAL COMPLEXITY</span><h2>Runtime vs number of stops</h2></div></div>
+                <p class="lab-intro">Runs local JavaScript implementations on generated coordinate datasets. These measurements are illustrative and are not the C++ backend's runtime.</p>
+                <button class="secondary-btn" id="runBenchmarkBtn" type="button">Run benchmark</button>
+                <div id="benchmarkResults" class="lab-results"></div>
+                <p class="form-note">For a fair report, run multiple trials on the same computer and compare average runtime. Browser timings vary by device and browser load.</p>
+            </article>
+        </section>
+
     </main>
 </div>
 <script src="script.js"></script>
